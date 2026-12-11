@@ -31,7 +31,32 @@ running = True
 # ----------------------------------------------------------------------
 
 SAVE_PATH = "save.json"
-DEFAULT_SAVE = {}  # TODO: fill in with the save layout
+# Template for save.json. Anything missing from the file is filled in from here.
+DEFAULT_SAVE = {
+    "version": 1,
+    "settings": {
+        "bg_index": 0,        # index into bgColors
+        "show_cords": False,
+        "difficulty": 3,      # 1, 3 or 6
+    },
+    "solo": {
+        "high_score": {"1": 0, "3": 0, "6": 0},  # keyed by difficulty
+        "owned":    {"orange": False, "pear": False, "trail": False},
+        "equipped": {"orange": False, "pear": False, "trail": False},
+    },
+    "players": {
+        "p1": {
+            "wins": 0,
+            "owned":    {"orange": False, "pear": False, "trail": False},
+            "equipped": {"orange": False, "pear": False, "trail": False},
+        },
+        "p2": {
+            "wins": 0,
+            "owned":    {"orange": False, "pear": False, "trail": False},
+            "equipped": {"orange": False, "pear": False, "trail": False},
+        },
+    },
+}
 
 
 def merge(defaults, loaded):
