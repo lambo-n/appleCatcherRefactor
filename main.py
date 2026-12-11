@@ -10,6 +10,8 @@ import asyncio
 import pygame 
 import random
 import os
+import json
+import copy
 from apple import Apple
 from booster import Booster
 pygame.init()
@@ -22,6 +24,40 @@ pygame.display.set_caption("Apple Catcher")
 canvas = pygame.Surface(CANVAS_SIZE)    
 clock = pygame.time.Clock()
 running = True
+
+
+# ----------------------------------------------------------------------
+# Save data
+# ----------------------------------------------------------------------
+
+SAVE_PATH = "save.json"
+DEFAULT_SAVE = {}  # TODO: fill in with the save layout
+
+
+def merge(defaults, loaded):
+    """Fill in any keys missing from an older save file."""
+    out = copy.deepcopy(defaults)
+    for k, v in loaded.items():
+        if k in out and isinstance(out[k], dict) and isinstance(v, dict):
+            out[k] = merge(out[k], v)
+        else:
+            out[k] = v
+    return out
+
+
+def load_data():
+    try:
+        with open(SAVE_PATH) as f:
+            return merge(DEFAULT_SAVE, json.load(f))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return copy.deepcopy(DEFAULT_SAVE)
+
+
+def save_data(data):
+    tmp = SAVE_PATH + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(data, f, indent=2)
+    os.replace(tmp, SAVE_PATH)  # atomic: a crash mid-write keeps the old save
 
 
 # ----------------------------------------------------------------------
