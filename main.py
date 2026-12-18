@@ -299,6 +299,9 @@ p1_trailOwned = data["players"]["p1"]["owned"]["trail"]
 p1_trailEquipped = data["players"]["p1"]["equipped"]["trail"]
 p2_trailOwned = data["players"]["p2"]["owned"]["trail"]
 p2_trailEquipped = data["players"]["p2"]["equipped"]["trail"]
+highScore1 = data["solo"]["high_score"]["1"]
+highScore2 = data["solo"]["high_score"]["2"]
+highScore3 = data["solo"]["high_score"]["3"]
 orangeBoughtFlashFrames = pearBoughtFlashFrames = trailBoughtFlashFrames = 0
 BOUGHT_FLASH_MAX = 45
 
