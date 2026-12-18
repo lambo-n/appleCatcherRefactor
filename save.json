@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "alps": 0,
   "settings": {
     "bg_index": 0,
     "show_cords": false,
@@ -8,6 +9,7 @@
   "solo": {
     "high_score": {
       "1": 0,
+      "2": 0,
       "3": 0,
       "6": 0
     },

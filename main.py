@@ -34,13 +34,14 @@ SAVE_PATH = "save.json"
 # Template for save.json. Anything missing from the file is filled in from here.
 DEFAULT_SAVE = {
     "version": 1,
+    "alps": 0,                # shared currency for every shop
     "settings": {
         "bg_index": 0,        # index into bgColors
         "show_cords": False,
-        "difficulty": 3,      # 1, 3 or 6
+        "difficulty": 3,      # 1, 2, or 3 (matches start_game)
     },
     "solo": {
-        "high_score": {"1": 0, "3": 0, "6": 0},  # keyed by difficulty
+        "high_score": {"1": 0, "2": 0, "3": 0},  # keyed by level
         "owned":    {"orange": False, "pear": False, "trail": False},
         "equipped": {"orange": False, "pear": False, "trail": False},
     },
@@ -190,6 +191,7 @@ BTN_P2_1V1_SHOP = pygame.Rect(386,390,100,50)
 # ----------------------------------------------------------------------
 # Game state
 # ----------------------------------------------------------------------
+data = load_data()
 
 basket_rect = pygame.Rect(191, 220, 100, 50)
 
@@ -205,10 +207,10 @@ score = 0
 p1_score = 0
 p2_score = 0
 lives = 3
-difficulty = 3
+difficulty = data["settings"]["difficulty"]
 gameState = "menu"
 previousState = "menu"
-alps = 0
+alps = data["alps"]
 speed = 9
 p1_speed = 9
 p2_speed = 9
@@ -223,14 +225,14 @@ boostAmount_1v1 = 4
 boostLength = 150
 boosterSpawnCooldown = 0
 p1_boosterSpawnCooldown = 0
-p2_boosterSpawnCooldown = 0
+p2_boosterSpawnCooldown = 0 
 trailPoints = []
 p1_trailPoints = []
 p2_trailPoints = []
 trailMaxLength = 30
 save = False
 saveLevel = 1
-showCords = False
+showCords = data["settings"]["show_cords"]
 timerEvent = pygame.USEREVENT + 1
 TIMER_MS = 900  # posted manually in main(); pygame.time.set_timer isn't supported under pygbag/WASM
 timeLeft = 90
@@ -244,7 +246,7 @@ bgColors = [
     (255, 165, 0), (128, 0, 128), (255, 192, 203), (165, 42, 42),
     (0, 128, 0), (0, 0, 128), (0, 128, 128), (128, 128, 0), (128, 128, 128),
 ]
-bgIndex = 0
+bgIndex = data["settings"]["bg_index"]
 bgSettings = [
     (30, 30, 30), (219, 98, 22), (56, 217, 75), (245, 232, 93),
     (0, 255, 0), (255, 255, 0), (0, 255, 255), (255, 0, 255),
@@ -252,23 +254,27 @@ bgSettings = [
     (0, 128, 0), (0, 0, 128), (0, 128, 128), (128, 128, 0), (128, 128, 128),
 ]
 
-orangeOwned = orangeEquipped = False
-p1_orangeOwned = False
-p1_orangeEquipped = False
-p2_orangeOwned = p2_orangeEquipped = False
-pearOwned = pearEquipped = False
-p1_pearOwned  = False
-p1_pearEquipped = False
-p2_pearOwned = False
-p2_pearEquipped = False
-trailOwned = trailEquipped = False
-p1_trailOwned = False
-p1_trailEquipped = False
-p2_trailOwned = False
-p2_trailEquipped = False
+orangeOwned = data["solo"]["owned"]["orange"]
+orangeEquipped = data["solo"]["equipped"]["orange"]
+p1_orangeOwned = data["players"]["p1"]["owned"]["orange"]
+p1_orangeEquipped = data["players"]["p1"]["equipped"]["orange"]
+p2_orangeOwned = data["players"]["p2"]["owned"]["orange"]
+p2_orangeEquipped = data["players"]["p2"]["equipped"]["orange"]
+pearOwned = data["solo"]["owned"]["pear"]
+pearEquipped = data["solo"]["equipped"]["pear"]
+p1_pearOwned  = data["players"]["p1"]["owned"]["pear"]
+p1_pearEquipped = data["players"]["p1"]["equipped"]["pear"]
+p2_pearOwned = data["players"]["p2"]["owned"]["pear"]
+p2_pearEquipped = data["players"]["p2"]["equipped"]["pear"]
+trailOwned = data["solo"]["owned"]["trail"]
+trailEquipped = data["solo"]["equipped"]["trail"]
+p1_trailOwned = data["players"]["p1"]["owned"]["trail"]
+p1_trailEquipped = data["players"]["p1"]["equipped"]["trail"]
+p2_trailOwned = data["players"]["p2"]["owned"]["trail"]
+p2_trailEquipped = data["players"]["p2"]["equipped"]["trail"]
 orangeBoughtFlashFrames = pearBoughtFlashFrames = trailBoughtFlashFrames = 0
 BOUGHT_FLASH_MAX = 45
-p1_orangeEquipped = False
+
 
 
 # Faint red trail stamp, built once.
@@ -482,11 +488,12 @@ def handle_mouse_click(pos):
             boosters.empty()
             score = 0
             lives = 3
-            gameState = "menu"
+            gameState = "menu" 
             speedBoostTimer = 0
             speed = baseSpeed
             basket_rect.topleft = (191, 220)
             trailPoints = []
+            save_data(data)
             return
     
     if gs == "gameOver1v1":
@@ -832,8 +839,8 @@ def draw_basket_and_entities_1v1():
     if p2_trailEquipped:
         p2_draw_trail()
 
-    draw_img(current_basket_img(p1_pearOwned, p1_orangeOwned), player1_rect.x, player1_rect.y, 100, 50)
-    draw_img(current_basket_img(p2_pearOwned,p2_orangeOwned), player2_rect.x, player2_rect.y, 100, 50)
+    draw_img(current_basket_img(p1_pearEquipped, p1_orangeEquipped), player1_rect.x, player1_rect.y, 100, 50)
+    draw_img(current_basket_img(p2_pearEquipped,p2_orangeEquipped), player2_rect.x, player2_rect.y, 100, 50)
     
     draw_text("Player 1", player1_rect.x+22, player1_rect.y+29.5, 20, (237, 22, 22))
     draw_text("Player 2", player2_rect.x+22, player2_rect.y+29.5, 20, (255, 255, 0))
