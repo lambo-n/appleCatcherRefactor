@@ -231,6 +231,7 @@ player2_rect = pygame.Rect(player2_pos.x, player2_pos.y, 100, 50)
 apples = pygame.sprite.Group()
 boosters = pygame.sprite.Group()
 score = 0   
+high_score = data["solo"]["high_score"]["1"]
 p1_score = 0
 p2_score = 0
 lives = 3
@@ -477,6 +478,7 @@ def handle_mouse_click(pos):
     if gs == "settings":
         if BTN_SETTINGS_BACK.collidepoint(p):
             gameState = previousState
+            save_game()
             return
         if BTN_BG_COLOR.collidepoint(p):
             bgIndex = (bgIndex + 1) % len(bgColors)
@@ -552,6 +554,7 @@ def handle_mouse_click(pos):
     if gs == "shop" :
         if BTN_SHOP_BACK.collidepoint(p):
             gameState = "menu"
+            save_game()
             return
         if SHOP_ORANGE.collidepoint(p):
             if orangeBoughtFlashFrames > 0:
@@ -856,7 +859,7 @@ def draw_settings():
     draw_text_centered("Change background color", BTN_BG_COLOR, 18, (0, 0, 0))
 
     pygame.draw.rect(canvas, (220, 220, 220), BTN_CORDS, border_radius=15)
-    draw_text_centered("Cords:ON" if showCords else "Cords:OFF", BTN_CORDS, 18, (0, 0, 0))
+    draw_text_centered("Coords:ON" if showCords else "Coords:OFF", BTN_CORDS, 18, (0, 0, 0))
     
 
 
@@ -925,11 +928,16 @@ def draw_paused():
 #     apples.draw(canvas)
 
 def draw_game_over():
+    global high_score
     canvas.fill((0, 0, 0))
     draw_text("GAME OVER", 55, 190, 90, (80, 240, 31))
     draw_text("Final Score: " + str(score), 166, 395, 35, (73, 217, 48))
     pygame.draw.rect(canvas, (80, 240, 31), BTN_GAMEOVER_MENU, border_radius=15)
     draw_text_centered("MENU", BTN_GAMEOVER_MENU, 40, (35, 161, 156))
+    if score > high_score:
+        high_score = score
+        save_game()
+    draw_text("High Score: " + str(high_score), 166, 435, 35, (73, 217, 48))
 
 def draw_1v1_game_over():
     canvas.fill((0, 0, 0))
