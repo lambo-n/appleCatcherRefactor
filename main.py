@@ -85,6 +85,33 @@ def save_data(data):
         json.dump(data, f, indent=2)
     os.replace(tmp, SAVE_PATH)  # atomic: a crash mid-write keeps the old save
 
+def sync_data():
+    data["alps"] = alps
+    data["settings"]["bg_index"] = bgIndex
+    data["settings"]["show_cords"] = showCords
+    data["settings"]["difficulty"] = difficulty
+    data["solo"]["owned"]["orange"] = orangeOwned
+    data["solo"]["equipped"]["orange"] = orangeEquipped
+    data["solo"]["owned"]["pear"] = pearOwned
+    data["solo"]["equipped"]["pear"] = pearEquipped
+    data["solo"]["owned"]["trail"] = trailOwned
+    data["solo"]["equipped"]["trail"] = trailEquipped
+    data["players"]["p1"]["owned"]["orange"] = p1_orangeOwned
+    data["players"]["p1"]["equipped"]["orange"] = p1_orangeEquipped
+    data["players"]["p1"]["owned"]["pear"] = p1_pearOwned
+    data["players"]["p1"]["equipped"]["pear"] = p1_pearEquipped
+    data["players"]["p1"]["owned"]["trail"] = p1_trailOwned
+    data["players"]["p1"]["equipped"]["trail"] = p1_trailEquipped
+    data["players"]["p2"]["owned"]["orange"] = p2_orangeOwned
+    data["players"]["p2"]["equipped"]["orange"] = p2_orangeEquipped
+    data["players"]["p2"]["owned"]["pear"] = p2_pearOwned
+    data["players"]["p2"]["equipped"]["pear"] = p2_pearEquipped
+    data["players"]["p2"]["owned"]["trail"] = p2_trailOwned
+    data["players"]["p2"]["equipped"]["trail"] = p2_trailEquipped
+
+def save_game():
+    sync_data()
+    save_data(data) 
 
 # ----------------------------------------------------------------------
 # Asset loading
@@ -417,9 +444,11 @@ def handle_mouse_click(pos):
     if BTN_PAUSE.collidepoint(p):
         if gs == "play":
             gameState = "paused"
+            save_game()
             return
         if gs == "paused":
             gameState = "play"
+            save_game()
             return
     
     # if BTN_1V1_PAUSE.collidepoint(p):
@@ -493,7 +522,7 @@ def handle_mouse_click(pos):
             speed = baseSpeed
             basket_rect.topleft = (191, 220)
             trailPoints = []
-            save_data(data)
+            save_game()
             return
     
     if gs == "gameOver1v1":
@@ -513,6 +542,7 @@ def handle_mouse_click(pos):
             p1_score = 0
             p2_score = 0
             timeLeft = 90
+            save_game()
             return
     
 
@@ -558,6 +588,7 @@ def handle_mouse_click(pos):
                 return
             trailEquipped = not trailEquipped
             trailPoints = []
+            save_game()
             return
 
 
@@ -610,6 +641,7 @@ def handle_mouse_click(pos):
                 return
             p1_trailEquipped = not p1_trailEquipped
             trailPoints = []
+            save_game()
             return
 
     if gs == "p2_1v1_shop":
@@ -661,6 +693,7 @@ def handle_mouse_click(pos):
                 return
             p2_trailEquipped = not p2_trailEquipped
             trailPoints = []
+            save_game()
             return
 
 
@@ -668,6 +701,7 @@ def handle_mouse_click(pos):
         if BTN_MENU_PAUSED.collidepoint(p):
             gameState = "menu"
             save = True
+            save_game()
             return
         
         if BTN_SETTINGS_PAUSED.collidepoint(p):

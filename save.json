@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "alps": 0,
+  "alps": 12,
   "settings": {
-    "bg_index": 0,
+    "bg_index": 11,
     "show_cords": false,
     "difficulty": 3
   },
@@ -14,12 +14,12 @@
       "6": 0
     },
     "owned": {
-      "orange": false,
+      "orange": true,
       "pear": false,
       "trail": false
     },
     "equipped": {
-      "orange": false,
+      "orange": true,
       "pear": false,
       "trail": false
     }
